@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>足下解压_足浴按摩体验_养生足疗生活馆</title>
+<meta name="description" content="足下解压生活馆专注足部放松与下肢舒缓体验，提供足浴养护、腿部舒缓、筋膜放松等特色服务，倡导科学减压生活方式。">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6f6b;
+  --brand-deep:#114847;
+  --accent:#e08a4a;
+  --ink:#1b2b2c;
+  --ink-soft:#4a5f61;
+  --line:#dbe6e5;
+  --bg:#f4f9f8;
+  --card:#ffffff;
+  --warm:#fdf7f1;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.85;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;font-weight:700;}
+p{margin:0 0 1em;}
+.wrap{width:min(1180px,92vw);margin-inline:auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,249,248,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.15rem;font-weight:800;color:var(--brand-deep);letter-spacing:.05em;}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:.7rem;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:var(--card);color:var(--brand-deep);
+  border-radius:.7rem;padding:.45rem .8rem;font-size:.9rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.main-nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;}
+.main-nav a{font-size:.95rem;color:var(--ink-soft);padding:.25rem 0;border-bottom:2px solid transparent;transition:.25s;}
+.main-nav a:hover,.main-nav a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none;}
+.header-cta{
+  background:var(--brand);color:#fff;border-radius:999px;padding:.55rem 1.2rem;font-size:.9rem;
+  white-space:nowrap;transition:.25s;
+}
+.header-cta:hover{background:var(--brand-deep);}
+
+@media (max-width:900px){
+  .nav-toggle{display:inline-block;}
+  .header-cta{display:none;}
+  .main-nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);}
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:0;padding:.5rem 5vw;}
+  .main-nav li{border-bottom:1px solid var(--line);}
+  .main-nav li:last-child{border-bottom:none;}
+  .main-nav a{display:block;padding:.85rem 0;font-size:1rem;}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,var(--brand-deep),var(--brand) 55%,#2a8b85);
+  color:#fff;padding:5rem 0 4.5rem;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-6vw;width:38vw;height:38vw;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;position:relative;z-index:1;}
+.hero h1{font-size:clamp(1.7rem,4vw,2.9rem);margin-bottom:.7rem;}
+.hero .eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:.25rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero p{color:rgba(255,255,255,.9);max-width:34rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.6rem;}
+.btn{
+  display:inline-block;border-radius:999px;padding:.72rem 1.6rem;font-size:.95rem;font-weight:600;
+  transition:.25s;border:1px solid transparent;cursor:pointer;
+}
+.btn-primary{background:var(--accent);color:#3a1f06;}
+.btn-primary:hover{background:#f0a066;transform:translateY(-2px);}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);}
+.hero-figure{
+  border-radius:1.2rem;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.28);
+  border:5px solid rgba(255,255,255,.2);
+}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.2rem;flex-wrap:wrap;}
+.hero-stats b{display:block;font-size:1.5rem;color:#fff;}
+.hero-stats span{font-size:.82rem;color:rgba(255,255,255,.8);}
+
+@media (max-width:820px){
+  .hero{padding:3rem 0 3rem;}
+  .hero-grid{grid-template-columns:1fr;gap:2rem;}
+  .hero-figure{order:-1;}
+}
+
+/* section base */
+section{padding:4.5rem 0;}
+.section-head{max-width:46rem;margin-bottom:2.4rem;}
+.section-head .kicker{
+  color:var(--accent);font-weight:700;letter-spacing:.18em;font-size:.78rem;text-transform:uppercase;
+  display:block;margin-bottom:.5rem;
+}
+.section-head h2{font-size:clamp(1.45rem,2.8vw,2.1rem);color:var(--brand-deep);}
+.section-head p{color:var(--ink-soft);}
+.alt-bg{background:var(--warm);}
+
+/* cards grid */
+.grid{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:1.1rem;overflow:hidden;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:0 18px 40px rgba(17,72,71,.13);border-color:#b9d6d3;}
+.card-body{padding:1.3rem 1.4rem 1.5rem;}
+.card h3{font-size:1.1rem;color:var(--brand-deep);margin-bottom:.5rem;}
+.card p{font-size:.93rem;color:var(--ink-soft);margin-bottom:.9rem;}
+.card-tag{
+  display:inline-block;font-size:.75rem;background:#e8f3f2;color:var(--brand);
+  padding:.15rem .65rem;border-radius:999px;margin-bottom:.7rem;
+}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem;align-items:center;}
+.filter-btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+  border-radius:999px;padding:.4rem 1.05rem;font-size:.88rem;cursor:pointer;transition:.25s;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand);}
+.filter-btn.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.filter-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.search-input{
+  margin-left:auto;min-width:220px;flex:1 1 220px;max-width:320px;
+  border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-size:.9rem;
+  background:var(--card);color:var(--ink);
+}
+.search-input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,111,107,.15);}
+.empty-tip{color:var(--ink-soft);font-size:.92rem;padding:1rem 0;}
+
+/* steps */
+.steps{counter-reset:step;display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.step-item{
+  background:var(--card);border-radius:1rem;padding:1.5rem 1.4rem;border:1px solid var(--line);
+  position:relative;
+}
+.step-item::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.6rem;font-weight:800;color:#cfe4e2;display:block;margin-bottom:.4rem;
+}
+.step-item h3{font-size:1.02rem;color:var(--brand-deep);}
+.step-item p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;}
+.split img{border-radius:1.1rem;}
+.split-list{list-style:none;padding:0;margin:1.2rem 0 0;}
+.split-list li{
+  padding-left:1.6rem;position:relative;margin-bottom:.7rem;color:var(--ink-soft);font-size:.95rem;
+}
+.split-list li::before{
+  content:"";position:absolute;left:0;top:.65rem;width:.55rem;height:.55rem;border-radius:50%;
+  background:var(--accent);
+}
+@media (max-width:820px){.split{grid-template-columns:1fr;}}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:.9rem;background:var(--card);margin-bottom:.8rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1.05rem 1.3rem;
+  font-size:1rem;font-weight:600;color:var(--brand-deep);cursor:pointer;display:flex;
+  justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"+";font-size:1.3rem;color:var(--accent);transition:.3s;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.3rem;}
+.faq-item.open .faq-a{max-height:22rem;padding-bottom:1.1rem;}
+.faq-a p{font-size:.93rem;color:var(--ink-soft);margin:0;}
+
+/* interaction cluster */
+.action-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.mini-btn{
+  border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:.5rem 1.15rem;font-size:.88rem;color:var(--ink-soft);cursor:pointer;transition:.25s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand);}
+.mini-btn.liked{background:#fdeceb;border-color:#f0a5a0;color:#b3403a;}
+.mini-btn.saved{background:#e9f4f3;border-color:var(--brand);color:var(--brand);}
+.mini-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:.75rem 1.4rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;
+  box-shadow:0 12px 28px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.4rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:60;
+  box-shadow:0 10px 24px rgba(17,72,71,.3);
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-deep);}
+
+/* footer */
+.site-footer{background:var(--brand-deep);color:rgba(255,255,255,.82);padding:3.2rem 0 1.6rem;font-size:.9rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.16);}
+.footer-grid h3{font-size:.98rem;color:#fff;margin-bottom:.7rem;}
+.footer-grid ul{list-style:none;padding:0;margin:0;}
+.footer-grid li{margin-bottom:.5rem;}
+.footer-grid a:hover{color:var(--accent);}
+.footer-bottom{padding-top:1.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:rgba(255,255,255,.6);}
+@media (max-width:820px){.footer-grid{grid-template-columns:1fr;}}
+
+.quote{
+  border-left:4px solid var(--accent);padding:.6rem 0 .6rem 1.2rem;margin:1.4rem 0;
+  color:var(--ink-soft);font-style:italic;
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark">足</span>足下解压
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#services">特色服务</a></li>
+        <li><a href="#process">体验流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#services">预约体验</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Relax · Balance · Care</span>
+        <h1>足下解压：让足部与下肢在温柔的力量中重获轻盈</h1>
+        <p>足下解压生活馆专注足部与下肢的放松养护。我们把足底指压、腿部舒缓与筋膜放松整合成一套完整的减压流程，帮助久坐、久站与长期奔波的人群卸下双腿的沉重感，回归轻松自在的日常状态。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">查看特色服务</a>
+          <a class="btn btn-ghost" href="#process">了解体验流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>12年</b><span>足疗养护经验</span></div>
+          <div><b>8大</b><span>舒缓项目体系</span></div>
+          <div><b>2.4万+</b><span>累计服务人次</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="足下解压生活馆内，技师为客人进行足部放松养护的场景" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">About Us</span>
+        <h2>足下解压：以足为入口的日常减压方式</h2>
+        <p>我们相信，身体的松弛感往往从足底开始。</p>
+      </div>
+      <div class="split">
+        <div>
+          <p>足下解压生活馆成立于城市中心街区，围绕“足部养护”“下肢舒缓”“筋膜放松”三条主线，构建了可持续的日常减压方案。门店环境以低饱和的绿与暖木色为主，配合柔和的灯光与轻缓的音乐，让客人进门的第一步就能放下紧绷的节奏。</p>
+          <p>我们坚持“先评估、再养护”的原则。每一位客人在开始体验之前，都会由技师进行一次简单的状态沟通：近期站立时长、运动习惯、腿部酸胀部位与力度偏好，都会记录在专属档案里，方便后续服务持续优化。</p>
+          <p>在足下解压，足部不只是被按压的对象，更是身体循环与放松的入口。技师手法强调“稳、匀、柔”，避免生硬施力，让每一次按压都在舒适的接受范围内产生作用。</p>
+          <ul class="split-list">
+            <li>持证足部养护技师团队，定期手法复训</li>
+            <li>一人一具一换的足浴工具与耗材管理</li>
+            <li>按个人力度偏好定制的舒缓方案</li>
+            <li>门店通风与空气质量管理，环境干净清爽</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" alt="足下解压生活馆安静的足浴养护空间与木质座椅" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="alt-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Services</span>
+        <h2>六大特色服务，覆盖日常足部与下肢舒缓</h2>
+        <p>从轻度放松到深度养护，按当日状态自由选择。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="foot">足部养护</button>
+        <button class="filter-btn" data-filter="leg">下肢舒缓</button>
+        <button class="filter-btn" data-filter="deep">深度放松</button>
+        <input class="search-input" id="searchInput" type="search" placeholder="搜索服务，如：足浴 / 腿部" aria-label="搜索服务">
+      </div>
+
+      <div class="grid" id="serviceGrid">
+        <article class="card" data-cat="foot" data-key="足浴 泡脚 足底">
+          <div class="card-body">
+            <span class="card-tag">足部养护</span>
+            <h3>草本足浴舒缓</h3>
+            <p>温水配比草本包，从脚踝到小腿温润浸泡，帮助在一天奔波之后快速回归放松状态，适合下班后的第一站。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="foot" data-key="足底 指压 反射区">
+          <div class="card-body">
+            <span class="card-tag">足部养护</span>
+            <h3>足底反射区指压</h3>
+            <p>针对足底不同区域循序施压，手法由浅入深，兼顾舒适与力度，适合久站人群与运动后缓解。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="leg" data-key="腿部 舒缓 循环">
+          <div class="card-body">
+            <span class="card-tag">下肢舒缓</span>
+            <h3>小腿循环放松</h3>
+            <p>由脚踝向膝部方向进行顺畅的推按节奏，缓解长时间站立或行走带来的沉重感与酸胀感。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="leg" data-key="膝部 热敷 温润">
+          <div class="card-body">
+            <span class="card-tag">下肢舒缓</span>
+            <h3>膝部温润热护</h3>
+            <p>配合温热敷与轻柔按压，为膝周提供温暖的包裹感，适合天气转凉时的日常养护。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="deep" data-key="筋膜 深层 放松">
+          <div class="card-body">
+            <span class="card-tag">深度放松</span>
+            <h3>下肢筋膜深层放松</h3>
+            <p>以较慢节奏的深层手法，梳理腿部紧张区域，帮助缓解运动后的紧绷与陈旧酸累感。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="deep" data-key="全身 组合 套餐">
+          <div class="card-body">
+            <span class="card-tag">深度放松</span>
+            <h3>下肢全流程组合套</h3>
+            <p>足浴、足底指压与小腿放松串联为一条完整流程，约90分钟，适合周末集中养护安排。</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip" hidden>暂未找到匹配的服务，试试其他关键词。</p>
+
+      <div class="action-row">
+        <button class="mini-btn" id="likeBtn" aria-pressed="false">👍 喜欢这项方案 <span id="likeCount">128</span></button>
+        <button class="mini-btn" id="saveBtn" aria-pressed="false">☆ 收藏本店</button>
+        <button class="mini-btn" id="copyBtn">🔗 复制本页链接</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Process</span>
+        <h2>四步体验流程，让每一次放松都安心</h2>
+        <p>标准化流程 + 个性化力度沟通，避免过度施力。</p>
+      </div>
+      <div class="steps">
+        <div class="step-item">
+          <h3>状态沟通</h3>
+          <p>入场后先了解近期站立时长、运动情况与酸胀部位，记录力度偏好，确保后续节奏舒适。</p>
+        </div>
+        <div class="step-item">
+          <h3>温水足浴</h3>
+          <p>以适宜水温开启足部养护，让脚踝与小腿先进入放松状态，为后续按压做准备。</p>
+        </div>
+        <div class="step-item">
+          <h3>分区按压</h3>
+          <p>按足底、脚踝、小腿顺序依次展开，手法节奏由轻到稳，并根据现场反馈实时调整。</p>
+        </div>
+        <div class="step-item">
+          <h3>舒缓收尾</h3>
+          <p>以轻柔推按与温热毛巾收尾，帮助双腿从放松状态平稳过渡回日常节奏。</p>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:3rem;">
+        <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=80" alt="技师在足下解压生活馆为客人进行小腿舒缓推按" loading="lazy">
+        <div>
+          <h3 style="color:var(--brand-deep);font-size:1.3rem;">我们如何保证体验的舒适边界</h3>
+          <p>足下解压所有项目均以“可接受范围内的舒适感”为前提。技师在流程中会多次确认力度，客人可随时提出调整需求，团队不会追求刺激而增加不必要的压力。</p>
+          <p class="quote">真正的放松，是身体愿意慢慢松开，而不是被强行按开。</p>
+          <p>门店每日执行工具消毒与环境清洁流程，足浴用品一人一换，空间通风定时开启，让整个放松过程更安心。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="alt-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Voices</span>
+        <h2>来自日常养护客人的真实感受</h2>
+        <p>久站、久坐、爱跑爱走的人群，都在这里找到适合自己的节奏。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-body">
+            <span class="card-tag">久站人群</span>
+            <h3>“下班后的第一步轻了很多”</h3>
+            <p>做零售行业每天站十几个小时，小腿到晚上总是沉沉的。连续来足下解压一个月，配合足浴和小腿放松，回家上楼梯明显轻松许多。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="card-tag">跑步爱好者</span>
+            <h3>“跑后恢复有了固定安排”</h3>
+            <p>每周跑三次，以前第二天腿总是紧。现在跑完会来一次下肢筋膜放松，技师会问清楚哪块最紧，力度拿捏得刚好，第二天状态好很多。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="card-tag">办公人群</span>
+            <h3>“久坐也想给腿一点照顾”</h3>
+            <p>平时注意力都在颈椎和腰上，忽略了腿。第一次来做下肢流程，才发现脚踝和小腿这么需要放松，整个流程下来人很轻，晚上睡得也好。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap" style="max-width:900px;">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于足下解压的常见问题</h2>
+        <p>首次到店前常被问到的几个问题，先在这里说清楚。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">第一次到店需要准备什么？</button>
+        <div class="faq-a"><p>无需特别准备，建议穿着宽松裤装以便小腿放松。到店后技师会先做一次简短状态沟通，了解你的力度偏好与日常习惯，再安排合适流程。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">力度能不能按自己的接受程度调整？</button>
+        <div class="faq-a"><p>可以。足下解压所有项目都以舒适为前提，技师会在过程中多次确认，觉得力度偏强或偏轻都可以直接说，我们会随时调整节奏和力度。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">足浴与腿部舒缓适合哪些人？</button>
+        <div class="faq-a"><p>适合久站、久坐、经常行走以及运动后需要舒缓的人群。若近期有皮肤破损、明显肿胀或身体不适，建议先咨询专业人士，再决定是否体验。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">一次体验需要多长时间？</button>
+        <div class="faq-a"><p>单项服务通常为40至50分钟，下肢全流程组合套约90分钟。建议首次到店预留充足时间，避免匆匆结束影响体验节奏。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">工具与用品的卫生如何管理？</button>
+        <div class="faq-a"><p>店内执行每日消毒流程，足浴用品一人一换，工具使用后统一清洁消毒，空间定时通风，确保提供的每一个环节都干净清爽。</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>足下解压生活馆</h3>
+        <p>足下解压专注足部养护与下肢舒缓，倡导以足为入口的日常减压方式。门店位于市中心街区，欢迎预约体验。</p>
+      </div>
+      <div>
+        <h3>服务导航</h3>
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#services">特色服务</a></li>
+          <li><a href="#process">体验流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>到店信息</h3>
+        <ul>
+          <li>营业时间：每日 10:00 - 22:30</li>
+          <li>预约电话：400-000-0000</li>
+          <li>门店地址：城市中心街区 18 号</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 足下解压生活馆 · 保留所有权利</span>
+      <span>足部养护 · 下肢舒缓 · 筋膜放松</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"HealthAndBeautyBusiness",
+  "name":"足下解压生活馆",
+  "description":"足下解压生活馆专注足部养护、下肢舒缓与筋膜放松，倡导以足为入口的日常减压方式。",
+  "url":"https://example.com",
+  "telephone":"400-000-0000",
+  "openingHours":"Mo-Su 10:00-22:30",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"中心街区18号",
+    "addressCountry":"CN"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'关闭':'菜单';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){mainNav.classList.remove('open');navToggle.setAttribute('aria-expanded','false');navToggle.textContent='菜单';}
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 筛选 + 搜索 */
+  var filterBar=document.getElementById('filterBar');
+  var grid=document.getElementById('serviceGrid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var emptyTip=document.getElementById('emptyTip');
+  var searchInput=document.getElementById('searchInput');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var q=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(c){
+      var catOk=(currentFilter==='all'||c.dataset.cat===currentFilter);
+      var text=(c.textContent+' '+c.dataset.key).toLowerCase();
+      var qOk=(q===''||text.indexOf(q)!==-1);
+      var show=catOk&&qOk;
+      c.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyTip.hidden=visible!==0;
+  }
+  filterBar.addEventListener('click',function(e){
+    if(e.target.classList.contains('filter-btn')){
+      Array.prototype.forEach.call(filterBar.querySelectorAll('.filter-btn'),function(b){b.classList.remove('active');});
+      e.target.classList.add('active');
+      currentFilter=e.target.dataset.filter;
+      applyFilter();
+    }
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var liked=false;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likeBtn.classList.toggle('liked',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    var n=parseInt(likeCount.textContent,10);
+    likeCount.textContent=liked?n+1:n-1;
+    showToast(liked?'已喜欢这项方案':'已取消喜欢');
+  });
+
+  /* 收藏 */
+  var saveBtn=document.getElementById('saveBtn');
+  var saved=false;
+  saveBtn.addEventListener('click',function(){
+    saved=!saved;
+    saveBtn.classList.toggle('saved',saved);
+    saveBtn.setAttribute('aria-pressed',saved?'true':'false');
+    saveBtn.textContent=saved?'★ 已收藏本店':'☆ 收藏本店';
+    showToast(saved?'已收藏本店':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制');},function(){showToast('复制失败，请手动复制');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast('链接已复制');}catch(err){showToast('复制失败，请手动复制');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* FAQ 展开 */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-item'),function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
